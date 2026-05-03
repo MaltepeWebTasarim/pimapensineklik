@@ -1,26 +1,153 @@
 @import "tailwindcss";
 
 :root {
+  --brand-green: #83bd81;
+  --brand-dark: #404e5e;
+  --brand-green-light: #a8d4a6;
+  --brand-green-dark: #5a9958;
+  --brand-dark-light: #5a6b7e;
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #1a1a2e;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), 'Segoe UI', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.brand-green { color: var(--brand-green); }
+.brand-dark { color: var(--brand-dark); }
+.bg-brand-green { background-color: var(--brand-green); }
+.bg-brand-dark { background-color: var(--brand-dark); }
+.border-brand-green { border-color: var(--brand-green); }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes slideRight {
+  from { opacity: 0; transform: translateX(-30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.animate-fade-up { animation: fadeUp 0.7s ease forwards; }
+.animate-fade-in { animation: fadeIn 0.6s ease forwards; }
+.animate-slide-right { animation: slideRight 0.7s ease forwards; }
+.animate-pulse-soft { animation: pulse-soft 2.5s ease infinite; }
+.animate-float { animation: float 3s ease-in-out infinite; }
+
+.section-title {
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  font-weight: 800;
+  color: var(--brand-dark);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.section-subtitle {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  color: #5a6b7e;
+  line-height: 1.7;
+}
+
+.card-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(64,78,94,0.12);
+}
+
+.btn-primary {
+  background: var(--brand-green);
+  color: #fff;
+  font-weight: 700;
+  padding: 0.85rem 2rem;
+  border-radius: 50px;
+  transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  font-size: 1rem;
+}
+.btn-primary:hover {
+  background: var(--brand-green-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(131,189,129,0.4);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--brand-dark);
+  font-weight: 700;
+  padding: 0.85rem 2rem;
+  border-radius: 50px;
+  border: 2px solid var(--brand-dark);
+  transition: all 0.25s;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  font-size: 1rem;
+}
+.btn-secondary:hover {
+  background: var(--brand-dark);
+  color: #fff;
+}
+
+.hero-gradient {
+  background: linear-gradient(135deg, #f0faf0 0%, #e8f4f8 50%, #f5f5f5 100%);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--brand-green), var(--brand-dark));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.mesh-bg {
+  background-color: #f8fffe;
+  background-image:
+    radial-gradient(at 20% 20%, rgba(131,189,129,0.12) 0px, transparent 60%),
+    radial-gradient(at 80% 80%, rgba(64,78,94,0.06) 0px, transparent 60%);
+}
+
+.glass-card {
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(131,189,129,0.2);
+  border-radius: 16px;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb { background: var(--brand-green); border-radius: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
 }
